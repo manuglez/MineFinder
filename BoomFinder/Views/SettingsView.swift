@@ -18,20 +18,8 @@ struct SettingsView: View {
   var maxLimitBoom: Int { (columns * rows) - 1 }
 
   private func updateBoomsLevel() {
-    maxBooms = Int((Float)(columns * rows) * boomDensity)
-    gameManager.gameMaxBooms = maxBooms
-    gameManager.gameLevel = boomsLevel
-  }
-
-  private var boomDensity: Float {
-    switch boomsLevel {
-    case .beginner:
-      return 0.123
-    case .medium:
-      return 0.156
-    case .expert:
-      return 0.206
-    }
+      gameManager.gameLevel = boomsLevel
+      maxBooms = gameManager.gameMaxBooms
   }
 
   var body: some View {
@@ -55,15 +43,6 @@ struct SettingsView: View {
           }
         )
         Divider()
-        /*SettingsStepperView(
-          label: "Max Booms",
-          value: $maxBooms,
-          range: 1...maxLimitBoom,
-          onChange: {
-            gameManager.gameMaxBooms = maxBooms
-          }
-        )
-        Divider()*/
 
         HStack {
           Text("Level (\(maxBooms) booms)")
@@ -75,7 +54,6 @@ struct SettingsView: View {
           }
           .pickerStyle(.menu)
           .onChange(of: boomsLevel) {
-            print("Picker change (\(boomsLevel.rawValue))")
             updateBoomsLevel()
           }
         }
@@ -89,7 +67,6 @@ struct SettingsView: View {
       columns = gameManager.gameColumns
       rows = gameManager.gameRows
       boomsLevel = gameManager.gameLevel
-      print("Picker value (\(boomsLevel.rawValue))")
       updateBoomsLevel()
     }
 }

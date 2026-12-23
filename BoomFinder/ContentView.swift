@@ -8,16 +8,18 @@
 import SwiftUI
 
 struct ContentView: View {
+    @Environment(ThemeManager.self) private var themeManager
+
   @State private var boomsLeft = 0
   @State private var count = 0
 
   @State var gameManager = BoardManager()
   @State private var timerModel = TimerModel()
 
-  private var score: Float {
+  private var score: Double {
     guard timerModel.seconds > 0 else { return 0.0 }
-    print("score: \(gameManager.clickCount) / \(timerModel.seconds) = \(Float(gameManager.clickCount / timerModel.seconds) * 100 )")
-    return Float(gameManager.clickCount) / Float(timerModel.seconds) * 100
+    let value = Double(gameManager.clickCount) / Double(timerModel.seconds) * 100
+    return Double(round(100 * value) / 100)
   }
 
   func reset() {
@@ -31,15 +33,22 @@ struct ContentView: View {
     NavigationStack {
       VStack(alignment: .center, spacing: 10) {
         HStack() {
-          Label("Booms: \(boomsLeft)", systemImage: "burst.fill")
+            Label {
+                Text("Booms: \(boomsLeft) (\(gameManager.gameLevel.rawValue.capitalized))")
+            } icon: {
+                Image(systemName: "burst.fill")
+                    .foregroundStyle(themeManager.current.secondary)
+            }
 
           Spacer()
 
           TimerView(timerModel: timerModel)
         }
+        .tint(themeManager.current.secondary)
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 20)
         .padding(.bottom, 20)
+        .padding(.top, 10)
 
         HStack(alignment: .top) {
           Spacer()
@@ -65,10 +74,22 @@ struct ContentView: View {
         }
       }
       .padding(.horizontal, 10)
-      .backgroundStyle(.yellow)
       .navigationTitle("BoomFinder")
       .navigationBarTitleDisplayMode(.inline)
+      .toolbarBackground(themeManager.current.primary, for: .navigationBar)
+      .toolbarBackground(.visible, for: .navigationBar)
+
       .toolbar {
+        ToolbarItem(placement: .topBarLeading) {
+          NavigationLink {
+            VStack {
+              LeaderboardView()
+              Spacer()
+            }
+          } label: {
+            Image(systemName: "trophy.fill")
+          }
+        }
         ToolbarItem(placement: .topBarTrailing) {
           NavigationLink {
             SettingsView()
@@ -77,25 +98,26 @@ struct ContentView: View {
             Image(systemName: "slider.horizontal.3")
           }
         }
+
       }
-      .sheet(isPresented: $gameManager.gameWin) {
+      .sheet(isPresented: $gameManager.showWinSheet) {
         WinSheetView(
             seconds: timerModel.seconds,
-            gameLevel: String(describing: gameManager.gameLevel),
+            gameLevel: gameManager.gameLevel,
             score: self.score
         )
         .padding()
-        .presentationDetents([.fraction(0.5)])
+        .presentationDetents([.large, .large])
         .presentationBackground(.regularMaterial)
         .presentationCornerRadius(24)
       }
-      .sheet(isPresented: $gameManager.gameEnded) {
+      .sheet(isPresented: $gameManager.showLoseSheet) {
         LoseSheetView(
           seconds: timerModel.seconds,
           gameLevel: String(describing: gameManager.gameLevel)
         )
         .padding()
-        .presentationDetents([.fraction(0.5)])
+        .presentationDetents([.medium])
         .presentationBackground(.regularMaterial)
         .presentationCornerRadius(24)
       }
@@ -108,12 +130,10 @@ struct ContentView: View {
       timerModel.stop()
     }
   }
-
-
-
 }
 
 #Preview {
     ContentView()
+        .environment(ThemeManager())
 }
 

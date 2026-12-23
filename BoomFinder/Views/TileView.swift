@@ -31,7 +31,7 @@ struct TileView: View {
   private var isBoom: Bool { nearBooms < 0 }
 
   private func getTileBgColor() -> UIColor {
-    if gameManager.gameEnded {
+    if gameManager.gameLost {
       if state == .marked && isBoom {
         return .systemGreen
       } else if state == .marked && !isBoom {
@@ -61,7 +61,7 @@ struct TileView: View {
 
     var body: some View {
       Button(action: {
-        if !gameManager.gameEnded {
+          guard gameManager.gameStarted else { return }
           if isBoom {
             state = .exploded
             boomAction(.stepped)
@@ -76,12 +76,11 @@ struct TileView: View {
             }
             boomAction(.tileStep)
           }
-        }
       }) {
         ZStack {
           switch state {
           case .initial:
-            Text(gameManager.gameEnded && isBoom ? emojiSymbols[0] : " ")
+            Text(gameManager.gameLost && isBoom ? emojiSymbols[0] : " ")
             //Text("\(nearBooms)")
           case .open:
             Text("\(nearBooms)")
@@ -111,6 +110,7 @@ struct TileView: View {
       .highPriorityGesture(
         LongPressGesture(minimumDuration: 0.5)
           .onEnded { _ in
+            guard gameManager.gameStarted else { return }
             switch state {
             case .initial:
               state = .marked

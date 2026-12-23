@@ -26,8 +26,7 @@ final class TimerModel {
         cancellable = Timer.publish(every: 1, on: .main, in: .common)
             .autoconnect()
             .sink { [weak self] _ in
-              print("sink")
-                self?.seconds += 1
+              self?.seconds += 1
             }
     }
 

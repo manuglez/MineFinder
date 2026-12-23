@@ -64,7 +64,7 @@ struct BoardGrid: View {
         }
       }
     }
-    gameManager.gameEnded = false
+    gameManager.gameLost = false
   }
 
   private func openZeroAdjacent(item: Int) {
@@ -109,7 +109,7 @@ struct BoardGrid: View {
   }
 
   private func handleBoomStepped() {
-    gameManager.gameEnded = true
+    gameManager.gameLost = true
     timerModel.stop()
   }
 
@@ -166,6 +166,7 @@ struct BoardGrid: View {
       }
     }
     .onAppear {
+        print("OnAppear")
       resetBoard()
     }
   }
