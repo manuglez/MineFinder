@@ -4,16 +4,21 @@ _MineFinder is a modern take on the classic Minesweeper puzzle game, built using
 
 ## Features
 
-- 🎮 **Classic Minesweeper Gameplay:** Open tiles, avoid bombs, and mark suspected danger zones.
-- 🏆 **Multiple Difficulty Levels:** Choose from Beginner, Medium, or Expert board sizes and bomb densities.
-- 📊 **Score Tracking:** Your performance is measured by your speed and efficiency!
-- ⏱ **In-Game Timer:** See how fast you can clear the board.
-- ⚙️ **Customizable Settings:** Adjust rows, columns, and difficulty directly from the app.
-- 🎨 **Clean SwiftUI Design:** Responsive layout and smooth animations.
+- 🎮 Classic Minesweeper Gameplay: Open tiles, avoid booms, and mark suspected danger zones.
+- ⚙️ Customizable Board Size: Adjust rows and columns in settings.
+- 🧨 Difficulty Selection: Switch between Beginner, Medium, or Expert with dynamic boom counts (via BoomLevel).
+- 📊 Leaderboard & Score Tracking: Track your scores and compete by difficulty level.
+- 🗂 Persistent High Scores: Scores are saved using SwiftData.
+- 🏆 Modern SwiftUI Interface: Settings use steppers and pickers for a smooth experience.
+- 🎨 Themed Appearance: Clean, adaptable interface with light/dark themes.
+- ⏱ In-Game Timer: See how fast you can clear the board.
 
 ## Screenshots
 
-_Add screenshots of gameplay here if available._
+![Recording](screenshots/video1.mp4)
+ 
+![App screenshot](screenshots/screenshot.png)
+
 
 ## Getting Started
 
