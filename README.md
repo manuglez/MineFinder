@@ -16,9 +16,27 @@ _MineFinder is a modern take on the classic Minesweeper puzzle game, built using
 ## Screenshots
 
 ![Recording](screenshots/video1.mp4)
- 
-![App screenshot](screenshots/screenshot.png)
 
+<table>
+   <tr>
+      <td> <img src="screenshots/main1.png" alt="Main" width="300"> </td>
+      <td> <img src="screenshots/leaderboard-beginner.png" alt="ld-beginner" width="300"> </td>
+      <td> <img src="screenshots/leaderboard-medium.png" alt="ld-medium" width="300"> </td>
+      <td> <img src="screenshots/leaderboard-expert.png" alt="ld-expert" width="300"> </td>
+      <td> <img src="screenshots/settings.png" alt="ld-expert" width="300"> </td>
+      <td> <img src="screenshots/game-win.png" alt="win" width="300"> </td>
+      <td> <img src="screenshots/game-lost.png" alt="lost" width="300"> </td>
+   </tr>
+   <tr>
+      <td> Main </td>
+      <td> Leaderboard Beginner </td>
+      <td> Leaderboard Medium </td>
+      <td> Leaderboard Expert </td>
+      <td> Settings </td>
+      <td> Win </td>
+      <td> Lost </td>
+   </tr>
+</table>
 
 ## Getting Started
 
