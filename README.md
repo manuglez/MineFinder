@@ -14,9 +14,6 @@ _MineFinder is a modern take on the classic Minesweeper puzzle game, built using
 - ⏱ In-Game Timer: See how fast you can clear the board.
 
 ## Screenshots
-
-![Recording](screenshots/video1.mp4)
-
 <table>
    <tr>
       <td> <img src="screenshots/main1.png" alt="Main" width="300"> </td>
@@ -37,6 +34,18 @@ _MineFinder is a modern take on the classic Minesweeper puzzle game, built using
       <td> Lost </td>
    </tr>
 </table>
+
+## Demo Recordings
+
+
+
+https://github.com/user-attachments/assets/a3a7a342-fa48-4a4b-9b44-2e6b9987fc34
+
+
+
+https://github.com/user-attachments/assets/cf15e1b0-661b-42e7-b16d-3b97b4979ae6
+
+
 
 ## Getting Started
 
